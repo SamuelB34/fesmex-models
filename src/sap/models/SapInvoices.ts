@@ -39,6 +39,13 @@ export type SapInvoiceRelationStatus =
 
 export interface SapInvoiceType {
   doc_entry: number;
+  /**
+   * OINV.TransId — the journal entry (OJDT/JDT1.TransId) produced by
+   * this invoice. This is the ONLY supported link from the invoice to
+   * its accounting lines (open items, reconciliations); DocEntry is
+   * the marketing-document key and must never be used as TransId.
+   */
+  trans_id?: number | null;
   doc_num?: number | null;
   doc_type?: string | null;
   doc_subtype?: string | null;
@@ -145,6 +152,8 @@ const sapInvoiceDocumentReferenceSchema =
 const sapInvoiceSchema = new Schema<SapInvoiceType>(
   {
     doc_entry: { type: Number, required: true, unique: true },
+    // OINV.TransId → OJDT/JDT1.TransId link (see interface comment).
+    trans_id: { type: Number, index: true },
     doc_num: { type: Number, index: true },
     doc_type: { type: String },
     doc_subtype: { type: String },
