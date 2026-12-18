@@ -43,3 +43,7 @@ export { default as SapSyncRun } from "./models/SapSyncRuns";
 export type { SapSyncRunType, SapSyncRunStatus } from "./models/SapSyncRuns";
 export { default as SapReconciliation } from "./models/SapReconciliations";
 export type { SapReconciliationType } from "./models/SapReconciliations";
+export { default as SapPurchaseOrder } from "./models/SapPurchaseOrders";
+export type { SapPurchaseOrderType } from "./models/SapPurchaseOrders";
+export { default as SapPurchaseOrderLine } from "./models/SapPurchaseOrderLines";
+export type { SapPurchaseOrderLineType } from "./models/SapPurchaseOrderLines";
